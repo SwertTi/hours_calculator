@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hour Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.5em;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #007bff;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hour Calculator</h1>
+
+    <label for="start">Start Time</label>
+    <input type="time" id="start">
+
+    <label for="end">End Time</label>
+    <input type="time" id="end">
+
+    <label for="break">Break (minutes)</label>
+    <input type="number" id="break" value="0" min="0">
+
+    <button onclick="calculateHours()">Calculate</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function calculateHours() {
+      const start = document.getElementById("start").value;
+      const end = document.getElementById("end").value;
+      const breakMinutes = parseInt(document.getElementById("break").value) || 0;
+      const resultDiv = document.getElementById("result");
+
+      if (!start || !end) {
+        resultDiv.textContent = "Please fill in both start and end times.";
+        return;
+      }
+
+      // Parse start and end times into minutes
+      const [startHours, startMinutes] = start.split(":").map(Number);
+      const [endHours, endMinutes] = end.split(":").map(Number);
+
+      let startTotal = startHours * 60 + startMinutes;
+      let endTotal = endHours * 60 + endMinutes;
+
+      // Handle if end time is past midnight (next day)
+      if (endTotal < startTotal) {
+        endTotal += 24 * 60;
+      }
+
+      let workedMinutes = endTotal - startTotal - breakMinutes;
+      if (workedMinutes < 0) workedMinutes = 0;
+
+      const hours = Math.floor(workedMinutes / 60);
+      const minutes = workedMinutes % 60;
+
+      resultDiv.textContent = `Total time worked: ${hours} hours ${minutes} minutes`;
+    }
+  </script>
+</body>
+</html>
